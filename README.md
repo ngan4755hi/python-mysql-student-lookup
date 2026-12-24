@@ -41,20 +41,17 @@ Flask trả kết quả JSON cho PHP.
 PHP hiển thị thông tin trên giao diện website.
 
 4. Cấu trúc dự án
-
-flask_api/: mã nguồn Flask API.
-
-php_integration/: mã nguồn PHP tích hợp.
-
-database/: cấu trúc và dữ liệu mẫu.
-
-pymysql_examples/: chương trình thực nghiệm PyMySQL.
-
-sqlalchemy_examples/: chương trình thực nghiệm SQLAlchemy ORM.
-
-tests/: chương trình kiểm thử.
-
-docs/: sơ đồ và hình ảnh minh chứng.
+- `database/`: Cấu trúc cơ sở dữ liệu và dữ liệu mẫu giả lập.
+- `flask_api/`: Mã nguồn xây dựng API tra cứu học sinh bằng Python Flask.
+- `php_integration/`: Tài liệu tích hợp PHP với Flask API.
+- `pymysql_examples/`: Ví dụ thao tác CRUD bằng PyMySQL.
+- `sqlalchemy_examples/`: Ví dụ thao tác CRUD bằng SQLAlchemy ORM.
+- `tests/`: Các bài kiểm thử API.
+- `docs/`: Tài liệu mô tả kiến trúc và hướng dẫn dự án.
+- `.env.example`: Tệp cấu hình môi trường mẫu.
+- `.gitignore`: Danh sách tệp và thư mục không đưa lên GitHub.
+- `requirements.txt`: Danh sách thư viện Python cần cài đặt.
+- `README.md`: Tài liệu giới thiệu và hướng dẫn sử dụng dự án.
 
 5. Hướng dẫn cài đặt
 
