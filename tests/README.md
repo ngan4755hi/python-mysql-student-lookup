@@ -1,0 +1,1 @@
+Set API_BASE_URL and PYTHON_API_KEY in .env. Run: python -m unittest discover -s tests -v. These HTTP smoke tests do not alter database rows. Match assertions to the real Flask JSON contract before claiming full integration validation.

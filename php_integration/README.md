@@ -1,0 +1,1 @@
+Place sanitized PHP integration code here only after removing production credentials, student data, hosting paths and unrelated application code. Keep configuration examples placeholder-only. The PHP history endpoint is session/CSRF protected and should be tested through an authenticated browser session.

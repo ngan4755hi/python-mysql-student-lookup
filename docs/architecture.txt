@@ -1,0 +1,1 @@
+Browser/PHP -> HTTP + X-API-KEY -> Flask API -> PyMySQL -> MySQL/MariaDB -> JSON response -> PHP UI. History view is a separate PHP session/CSRF-protected action.
