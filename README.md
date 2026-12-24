@@ -1,40 +1,95 @@
-# Dự án tra cứu học sinh bằng Python – MySQL (Bản minh họa)
+Python – MySQL Student Lookup
 
-Đây là kho mã nguồn minh họa tập trung vào chức năng tra cứu thông tin học sinh, sử dụng PHP, Flask, PyMySQL và hệ quản trị cơ sở dữ liệu MySQL/MariaDB.
+1. Giới thiệu
 
-## Nội dung dự án
+Đây là kho mã nguồn phục vụ chuyên đề nghiên cứu ứng dụng Python và MySQL/MariaDB trong xây dựng chức năng tra cứu thông tin học sinh theo mã học sinh.
 
-- `database/`: Chứa cấu trúc cơ sở dữ liệu gồm 9 bảng được lựa chọn phục vụ chức năng tra cứu và dữ liệu mẫu giả lập.
-- `pymysql_examples/`: Minh họa các thao tác CRUD (Thêm, Đọc, Cập nhật, Xóa) bằng PyMySQL với các câu lệnh SQL có tham số.
-- `sqlalchemy_examples/`: Minh họa các thao tác CRUD sử dụng SQLAlchemy ORM.
-- `tests/`: Chứa các bài kiểm thử cơ bản qua HTTP đối với API tra cứu học sinh bằng Flask.
-- `php_integration/`: Chứa tài liệu hướng dẫn tích hợp mã PHP đã được xử lý an toàn.
+Dự án được tích hợp vào website Quản lý Thi đua – Nề nếp, sử dụng PHP làm giao diện và Flask API làm tầng xử lý nghiệp vụ.
 
-## Hướng dẫn cài đặt và chạy thử
+2. Công nghệ sử dụng
 
-1. Tạo một cơ sở dữ liệu MySQL/MariaDB cục bộ dùng riêng cho mục đích thử nghiệm.
-2. Chạy lần lượt hai tệp `database/schema.sql` và `database/sample_data.sql` để khởi tạo cấu trúc bảng và nạp dữ liệu mẫu.
-3. Tạo môi trường ảo Python và cài đặt các thư viện cần thiết bằng lệnh:
+Python 3.11
 
-   `pip install -r requirements.txt`
+Flask
 
-4. Sao chép tệp `.env.example` thành `.env`, sau đó điền thông tin tài khoản kết nối cơ sở dữ liệu dùng cho môi trường thử nghiệm cục bộ.
-5. Chạy các ví dụ CRUD từ thư mục gốc của dự án.
-6. Khởi chạy Flask API riêng biệt, sau đó thực hiện kiểm thử bằng lệnh:
+PyMySQL
 
-   `python -m unittest discover -s tests -v`
+PHP
 
-## Các trường hợp dữ liệu minh họa
+MySQL/MariaDB
 
-- `DEMO1001`: Học sinh không có dữ liệu vi phạm.
-- `DEMO1002`: Học sinh có 3 bản ghi vi phạm được tạo giả lập.
+SQLAlchemy ORM
 
-Các mã học sinh và dữ liệu vi phạm trong phần này chỉ phục vụ mục đích minh họa, không phải dữ liệu thực tế.
+HTTP API và JSON
 
-## Lưu ý quan trọng
+3. Kiến trúc hệ thống
 
-Đây là bộ mã nguồn minh họa được trích chọn từ một phần chức năng của hệ thống, không phải bản sao lưu đầy đủ của hệ thống đang vận hành.
+Luồng xử lý:
 
-Không được đưa lên GitHub các dữ liệu học sinh thực tế, thông tin cá nhân, mã băm mật khẩu tài khoản, khóa API hoặc mật khẩu truy cập môi trường sản xuất.
+Người dùng nhập mã học sinh trên giao diện PHP.
 
-Trước khi mô tả bộ mã nguồn này là phiên bản sẵn sàng triển khai trong môi trường thực tế, cần kiểm tra và đối chiếu lại cấu trúc dữ liệu, các ràng buộc của cơ sở dữ liệu và định dạng phản hồi của Flask API với ứng dụng đang được triển khai.
+PHP gửi yêu cầu đến Flask API.
+
+Flask xác thực API Key và kiểm tra dữ liệu đầu vào.
+
+Flask sử dụng PyMySQL kết nối MySQL/MariaDB.
+
+Cơ sở dữ liệu trả về thông tin học sinh.
+
+Flask trả kết quả JSON cho PHP.
+
+PHP hiển thị thông tin trên giao diện website.
+
+4. Cấu trúc dự án
+
+flask_api/: mã nguồn Flask API.
+
+php_integration/: mã nguồn PHP tích hợp.
+
+database/: cấu trúc và dữ liệu mẫu.
+
+pymysql_examples/: chương trình thực nghiệm PyMySQL.
+
+sqlalchemy_examples/: chương trình thực nghiệm SQLAlchemy ORM.
+
+tests/: chương trình kiểm thử.
+
+docs/: sơ đồ và hình ảnh minh chứng.
+
+5. Hướng dẫn cài đặt
+
+Bước 1. Tạo môi trường ảo
+
+python -m venv .venv
+
+Bước 2. Kích hoạt môi trường
+
+Windows:
+
+.venv\Scripts\activate
+
+Bước 3. Cài đặt thư viện
+
+pip install -r requirements.txt
+
+Bước 4. Cấu hình biến môi trường
+
+Thiết lập các biến kết nối cơ sở dữ liệu và API Key theo mẫu .env.example.
+
+Bước 5. Chạy Flask
+
+flask --app app run
+
+Lưu ý: Cần cấu hình đúng đường dẫn thư mục và môi trường trước khi chạy.
+
+6. Kiểm thử
+
+Các chương trình kiểm thử được lưu trong thư mục tests/, phục vụ kiểm tra chức năng tra cứu, xác thực API Key và xử lý một số tình huống lỗi.
+
+7. Bảo mật
+
+Repository không chứa API Key, mật khẩu cơ sở dữ liệu hoặc dữ liệu cá nhân thật của học sinh.
+
+8. Mục đích sử dụng
+
+Mã nguồn được cung cấp nhằm phục vụ nghiên cứu, học tập, tham khảo và tái thực hiện các nội dung thực nghiệm trong báo cáo chuyên đề.
